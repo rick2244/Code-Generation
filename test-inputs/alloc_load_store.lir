@@ -1,0 +1,13 @@
+// expected: 3
+
+fn main() -> int {
+let x: int, y: &int, z: int, _1: int
+entry:
+  x = $copy 3
+  z = $copy 5
+  y = $alloc 1 [_1]
+  $store y x
+  x = $copy 7
+  z = $load y
+  $ret z
+}

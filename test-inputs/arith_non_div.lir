@@ -1,0 +1,10 @@
+// expected: -3
+
+fn main() -> int {
+  let x:int, y:int
+  entry:
+    x = $arith add 1 2
+    y = $arith mul x 2
+    x = $arith sub x y
+    $ret x
+}

@@ -1,0 +1,9 @@
+// expected: crash
+
+fn main() -> int {
+  let x:int, y:int
+  entry:
+    y = $copy 0
+    x = $arith div 30 y
+    $ret x
+}

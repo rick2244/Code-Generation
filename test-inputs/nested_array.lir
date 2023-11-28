@@ -1,0 +1,37 @@
+extern print:(int) -> _
+
+fn main() -> int {
+let _1:&int, _4:int, _t10:&&int, _t11:&int, _t12:&int, _t13:int, _t14:int, _t15:&&int, _t16:&int, _t17:&int, _t18:int, _t19:int, _t2:&&int, _t20:&&int, _t21:&int, _t22:&int, _t23:&&int, _t24:&int, _t25:&int, _t26:int, _t3:&&int, _t5:&int, _t6:&&int, _t7:&int, _t8:&int, _t9:int, x:&&int, y:int
+entry:
+  _t2 = $alloc 1 [_1]
+  x = $copy _t2
+  _t3 = $gep x 0
+  _t5 = $alloc 1 [_4]
+  $store _t3 _t5
+  _t6 = $gep x 0
+  _t7 = $load _t6
+  _t8 = $gep _t7 0
+  $store _t8 7
+  _t9 = $cmp neq x 0
+  _t10 = $gep x 0
+  _t11 = $load _t10
+  _t12 = $gep _t11 0
+  _t13 = $load _t12
+  _t14 = $arith add _t9 _t13
+  y = $copy _t14
+  _t15 = $gep x 0
+  _t16 = $load _t15
+  _t17 = $gep _t16 0
+  _t18 = $load _t17
+  _t19 = $arith mul _t18 y
+  y = $copy _t19
+  _t20 = $gep x 0
+  _t21 = $load _t20
+  _t22 = $gep _t21 0
+  $store _t22 y
+  _t23 = $gep x 0
+  _t24 = $load _t23
+  _t25 = $gep _t24 0
+  _t26 = $load _t25
+  $ret _t26
+}

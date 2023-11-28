@@ -1,0 +1,9 @@
+// expected: 3
+
+fn main() -> int {
+  let x:int, y:int
+  entry:
+    x = $copy 3
+    y = $copy x
+    $ret y
+}

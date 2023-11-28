@@ -1,0 +1,12 @@
+fn main() -> int {
+let x: int
+entry:
+  x = $copy 3
+  $jump bb1
+bb1:
+  x = $arith mul 2 x
+  $jump bb2
+bb2:
+  x = $arith add x 1
+  $ret x
+}

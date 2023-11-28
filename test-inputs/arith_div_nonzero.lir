@@ -1,0 +1,8 @@
+// expected: 5
+
+fn main() -> int {
+  let x:int
+  entry:
+    x = $arith div 30 6
+    $ret x
+}

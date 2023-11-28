@@ -1,0 +1,21 @@
+struct foo {
+  f1:int
+  f2:int
+}
+
+fn main() -> int {
+let _1:foo, _t2:&foo, _t3:&int, _t4:&int, _t5:&int, _t6:int, _t7:&int, _t8:int, _t9:int, p:&foo
+entry:
+  _t2 = $alloc 1 [_1]
+  p = $copy _t2
+  _t3 = $gfp p f1
+  $store _t3 3
+  _t4 = $gfp p f2
+  $store _t4 10
+  _t5 = $gfp p f2
+  _t6 = $load _t5
+  _t7 = $gfp p f1
+  _t8 = $load _t7
+  _t9 = $arith sub _t6 _t8
+  $ret _t9
+}

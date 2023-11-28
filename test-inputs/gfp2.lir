@@ -1,0 +1,29 @@
+struct node {
+  next:&node
+  value:int
+}
+
+fn main() -> int {
+let _1:node, _4:node, _t10:&int, _t11:int, _t12:&&node, _t13:&node, _t14:&int, _t15:int, _t16:int, _t17:int, _t2:&node, _t3:&&node, _t5:&node, _t6:&int, _t7:&&node, _t8:&node, _t9:&int, p:&node
+entry:
+  _t2 = $alloc 1 [_1]
+  p = $copy _t2
+  _t3 = $gfp p next
+  _t5 = $alloc 1 [_4]
+  $store _t3 _t5
+  _t6 = $gfp p value
+  $store _t6 7
+  _t7 = $gfp p next
+  _t8 = $load _t7
+  _t9 = $gfp _t8 value
+  $store _t9 4
+  _t10 = $gfp p value
+  _t11 = $load _t10
+  _t12 = $gfp p next
+  _t13 = $load _t12
+  _t14 = $gfp _t13 value
+  _t15 = $load _t14
+  _t16 = $arith mul 10 _t15
+  _t17 = $arith add _t11 _t16
+  $ret _t17
+}

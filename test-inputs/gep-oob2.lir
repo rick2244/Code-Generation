@@ -1,0 +1,14 @@
+fn main() -> int {
+let _1:int, _t2:&int, _t3:int, _t4:&int, _t5:int, _t6:&int, _t7:int, i:int, x:&int
+entry:
+  i = $copy 5
+  _t2 = $alloc i [_1]
+  x = $copy _t2
+  _t3 = $arith sub 0 i
+  _t4 = $gep x _t3
+  $store _t4 4
+  _t5 = $arith sub 0 i
+  _t6 = $gep x _t5
+  _t7 = $load _t6
+  $ret _t7
+}

@@ -1,0 +1,84 @@
+struct list {
+  next:&list
+  value:int
+}
+
+fn main() -> int {
+let _1:list, _5:list, _t10:int, _t11:&&list, _t12:&list, _t13:int, _t14:int, _t15:int, _t16:int, _t17:int, _t18:&&list, _t19:&list, _t2:&list, _t20:&&list, _t21:&list, _t22:int, _t23:&&list, _t24:&list, _t25:int, _t3:int, _t4:&&list, _t6:&list, _t7:&int, _t8:&&list, _t9:&list, hare:&list, i:int, m:&list, n:&list, p:&list, tortoise:&list
+bb1:
+  _t3 = $cmp gt i 0
+  $branch _t3 bb2 bb3
+
+bb10:
+  _t25 = $cmp eq tortoise hare
+  $ret _t25
+
+bb11:
+  $jump bb4
+
+bb12:
+  _t23 = $gfp hare next
+  _t24 = $load _t23
+  hare = $copy _t24
+  $jump bb11
+
+bb2:
+  _t4 = $gfp n next
+  _t6 = $alloc 1 [_5]
+  $store _t4 _t6
+  _t7 = $gfp n value
+  $store _t7 i
+  p = $copy n
+  _t8 = $gfp n next
+  _t9 = $load _t8
+  n = $copy _t9
+  _t10 = $arith sub i 1
+  i = $copy _t10
+  $jump bb1
+
+bb3:
+  tortoise = $copy m
+  _t11 = $gfp m next
+  _t12 = $load _t11
+  hare = $copy _t12
+  $jump bb4
+
+bb4:
+  _t13 = $cmp neq tortoise 0
+  _t14 = $copy _t13
+  $branch _t14 bb5 bb6
+
+bb5:
+  _t15 = $cmp neq hare 0
+  _t16 = $copy _t15
+  $branch _t16 bb7 bb8
+
+bb6:
+  $branch _t14 bb9 bb10
+
+bb7:
+  _t17 = $cmp neq tortoise hare
+  _t16 = $copy _t17
+  $jump bb8
+
+bb8:
+  _t14 = $copy _t16
+  $jump bb6
+
+bb9:
+  _t18 = $gfp tortoise next
+  _t19 = $load _t18
+  tortoise = $copy _t19
+  _t20 = $gfp hare next
+  _t21 = $load _t20
+  hare = $copy _t21
+  _t22 = $cmp neq hare 0
+  $branch _t22 bb12 bb11
+
+entry:
+  i = $copy 10
+  _t2 = $alloc 1 [_1]
+  n = $copy _t2
+  m = $copy n
+  $jump bb1
+}

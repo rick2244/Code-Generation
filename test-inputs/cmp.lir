@@ -1,0 +1,25 @@
+// expected: 0b011100 = 28
+
+fn main() -> int {
+let x: int, y: int, z: int, t: int
+entry:
+  y = $copy 1
+  z = $copy 2
+  x = $cmp eq y z
+  t = $cmp neq y z
+  x = $arith mul x 2
+  x = $arith add x t
+  t = $cmp lt y z
+  x = $arith mul x 2
+  x = $arith add x t
+  t = $cmp lte y z
+  x = $arith mul x 2
+  x = $arith add x t
+  t = $cmp gt y z
+  x = $arith mul x 2
+  x = $arith add x t
+  t = $cmp gte y z
+  x = $arith mul x 2
+  x = $arith add x t
+  $ret x
+}

@@ -1,0 +1,9 @@
+fn main() -> int {
+let _2:int, _t1:int, _t3:&int, i:int, x:&int
+entry:
+  _t1 = $arith sub 0 5
+  i = $copy _t1
+  _t3 = $alloc i [_2]
+  x = $copy _t3
+  $ret 0
+}

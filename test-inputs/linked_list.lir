@@ -1,0 +1,52 @@
+struct list {
+  next:&list
+  value:int
+}
+
+fn main() -> int {
+let _1:list, _5:list, _t10:int, _t11:int, _t12:int, _t13:&int, _t14:int, _t15:int, _t16:&&list, _t17:&list, _t2:&list, _t3:int, _t4:&&list, _t6:&list, _t7:&int, _t8:&&list, _t9:&list, i:int, m:&list, n:&list
+bb1:
+  _t3 = $cmp gt i 0
+  $branch _t3 bb2 bb3
+
+bb2:
+  _t4 = $gfp n next
+  _t6 = $alloc 1 [_5]
+  $store _t4 _t6
+  _t7 = $gfp n value
+  $store _t7 i
+  _t8 = $gfp n next
+  _t9 = $load _t8
+  n = $copy _t9
+  _t10 = $arith sub i 1
+  i = $copy _t10
+  $jump bb1
+
+bb3:
+  $jump bb4
+
+bb4:
+  _t11 = $cmp neq m 0
+  $branch _t11 bb5 bb6
+
+bb5:
+  _t12 = $arith mul 10 i
+  _t13 = $gfp m value
+  _t14 = $load _t13
+  _t15 = $arith add _t12 _t14
+  i = $copy _t15
+  _t16 = $gfp m next
+  _t17 = $load _t16
+  m = $copy _t17
+  $jump bb4
+
+bb6:
+  $ret i
+
+entry:
+  i = $copy 3
+  _t2 = $alloc 1 [_1]
+  n = $copy _t2
+  m = $copy n
+  $jump bb1
+}
